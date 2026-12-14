@@ -1,36 +1,12 @@
-git add README.md# Money Transfer Service
+# Money Transfer Service
 
 Backend for a small money transfer app: users, accounts in different currencies, transfers
 between accounts with currency conversion, transfer rules, and a transfer history per account.
 
-Built with Java 21, Spring Boot 3.5, Spring Data JPA, Flyway and H2. Exchange rates come from
-[Frankfurter](https://frankfurter.dev), a free public API (European Central Bank rates, no API key).
-
-I checked that both tests really catch problems by temporarily adding:
-
-- a controller that used another module's internal class
-- a domain class annotated with `@Component`
-
-The build failed on exactly those.
-
-### Unchanged behaviour (still covered by tests)
-
-- All three rules are evaluated; every broken rule is reported (`"Rules violated: Single transfer limit, Cross-currency limit"`, HTTP 422).
-- Successful and failed transfers are stored in the history; the exchange rate used is stored with each converted transfer.
-- Errors use `{ "trace-id", "status", "message" }`.
-- Concurrent transfers from one account cannot overspend it (pessimistic row locks in a fixed order); see `ConcurrentTransferIntegrationTest`.
-
-### Not included in this version
-
-- **Idempotency key on `POST /api/transfers`:** present in the previous version, left out to keep the
-  core small. It would be an `Idempotency-Key` header stored with a unique constraint, and a retry
-  would return the original result.
-- **Paging on the history endpoint.**
-
 ## Running it
 
-You only need **Java 21 or newer**. Maven comes with the repo (`./mvnw`), and the database is an
-embedded H2 file, so there is nothing else to install.
+Need **Java 21 or newer**. Maven comes with the repo (`./mvnw`), and the database is an
+embedded H2 file.
 
 ```bash
 ./mvnw spring-boot:run          # starts on http://localhost:8080
