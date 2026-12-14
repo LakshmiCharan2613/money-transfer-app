@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: money-transfer
+  datasource:
+    # File based H2 so data survives a restart and nobody needs to install a database to try it out.
+    # MODE=PostgreSQL keeps the SQL close to what we would run in production.
+    url: jdbc:h2:file:./data/moneytransfer;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+transfer:
+  limits:
+    single-transfer: 1000
+    daily: 2500
+    cross-currency: 500
+
+exchange-rate:
+  base-url: https://api.frankfurter.dev/v1
+  connect-timeout: 2s
+  read-timeout: 3s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    level: "%5p [trace=%X{traceId:-}]"
