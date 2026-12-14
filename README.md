@@ -1,4 +1,4 @@
-# Money Transfer Service
+git add README.md# Money Transfer Service
 
 Backend for a small money transfer app: users, accounts in different currencies, transfers
 between accounts with currency conversion, transfer rules, and a transfer history per account.
